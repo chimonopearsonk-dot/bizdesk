@@ -1,0 +1,1 @@
+{"name":"bizdesk-tests","private":true,"scripts":{"test":"node t_sync.js"},"devDependencies":{"jsdom":"^24.1.3"}}

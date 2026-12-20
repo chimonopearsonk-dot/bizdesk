@@ -1,10 +1,10 @@
 # BizDesk
 
 Multi-branch inventory, purchases, sales, POS, budgets, quotations and reports for shops and hardware stores.
-Works offline, syncs between devices through Supabase, installs on computers, phones and tablets.
+Works offline and installs on computers, phones and tablets.
 
-- **Owner / manager page:** `https://your-site/`
-- **Cashier POS page:** `https://your-site/#pos`
+- **Owner / manager page:** `https://bizdesk-cpr.pages.dev/`
+- **Cashier POS page:** `https://bizdesk-cpr.pages.dev/#pos`
 
 ## What is in this folder
 

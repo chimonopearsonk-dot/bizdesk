@@ -1,6 +1,6 @@
 /* BizDesk service worker: lets the app open and work without internet.
    Change VERSION whenever you deploy a new version so devices pick it up. */
-const VERSION = 'bizdesk-v1';
+const VERSION = 'bizdesk-v2';
 const FILES = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'css/app.css',
   'js/sync.js', 'js/auth.js', 'js/app.js',
   'vendor/supabase.js', 'vendor/xlsx.full.min.js', 'vendor/jspdf.umd.min.js', 'vendor/jspdf.plugin.autotable.min.js',

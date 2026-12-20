@@ -141,6 +141,15 @@ function pform(k,id){const x=id?S.dir[k].find(y=>y.id==id):{name:'',phone:'',add
 const csv=r=>r.map(x=>x.map(c=>{c=String(c??'');return/[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(',')).join('\n');
 async function dl(fn,text){let d=null;try{d=window.claude&&await claude.use('downloads')}catch(e){}
 if(d){try{await d.save({filename:fn,data:text});return}catch(e){if(e&&e.code=='declined')return}}
+try{
+  const ext=(fn.split('.').pop()||'').toLowerCase();
+  const types={json:'application/json',csv:'text/csv;charset=utf-8',html:'text/html;charset=utf-8',txt:'text/plain;charset=utf-8',pdf:'application/pdf',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'};
+  const blob=new Blob([ext=='csv'&&typeof text=='string'?'\ufeff'+text:text],{type:types[ext]||'application/octet-stream'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=fn;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),4000);
+  return;
+}catch(e){}
 modal(`<h3>${esc(fn)}</h3><p class="mut">Saving files isn’t available in this view. Select all the text below, copy it and paste it into a file.</p><textarea style="width:100%;height:220px" onfocus="this.select()">${esc(typeof text=='string'?text:'This file type cannot be shown as text. Open the app in a browser that allows saving files.')}</textarea><button class="btn g" onclick="modal()">Close</button>`)}
 function dlR(){const h=$('#modal .rc');if(!h)return;const w=S.set.rw||'80',pg=w=='A4'?'A4':(w+'mm auto');dl(window._rn+'.html','<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+window._rn+'</title><style>@page{size:'+pg+';margin:3mm}body{margin:0;background:#fff;color:#000;font:12px/1.35 ui-monospace,Menlo,monospace}.rc{padding:6px;max-width:'+(w=='80'?'302px':w=='58'?'219px':'700px')+';margin:auto}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:3px;border-bottom:1px solid #ccc}</style><body>'+h.outerHTML+'<script>window.onload=function(){setTimeout(function(){window.print()},300)}<\/script></body>')}
 function xp(k){const d=new Date().toISOString().slice(0,10),D=t=>new Date(t).toISOString().slice(0,10);let n,r;

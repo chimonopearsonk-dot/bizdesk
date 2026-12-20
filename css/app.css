@@ -45,3 +45,5 @@ a.btn{text-decoration:none;display:inline-block}.rc{font-size:12px}.rc.w80{width
 
 .sb{font-size:.78rem;padding:2px 8px;border-radius:99px;background:var(--line);color:var(--ink);white-space:nowrap}.sb.off{background:#f5d9d4;color:#8a2a1c}.sb.ok2{background:#d4ecdf;color:#1d6b43}
 .login a{display:block;cursor:pointer;color:var(--bl);text-decoration:none;margin-top:2px}
+#credit{text-align:center;font-size:.8rem;color:var(--mut);padding:14px 10px}
+#credit a{color:var(--bl);text-decoration:underline;font-weight:600}

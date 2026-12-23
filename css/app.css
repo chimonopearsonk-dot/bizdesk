@@ -47,3 +47,13 @@ a.btn{text-decoration:none;display:inline-block}.rc{font-size:12px}.rc.w80{width
 .login a{display:block;cursor:pointer;color:var(--bl);text-decoration:none;margin-top:2px}
 #credit{text-align:center;font-size:.8rem;color:var(--mut);padding:14px 10px}
 #credit a{color:var(--bl);text-decoration:underline;font-weight:600}
+
+/* icons and light/dark mode */
+nav a{display:flex;align-items:center;gap:10px}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.thm{display:inline-flex;align-items:center;padding:5px 9px}
+.mb .thm{color:#fff}
+:root{color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark}}
+:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=light]{color-scheme:light}

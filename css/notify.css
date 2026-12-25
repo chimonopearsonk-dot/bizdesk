@@ -1,0 +1,15 @@
+/* alerts bell and install button */
+.nb{background:#c4402f;color:#fff;border-radius:99px;font-size:.7rem;padding:1px 6px;font-weight:700;line-height:1.3}
+nav a .nb{margin-left:auto}
+.bell{position:relative}
+.bell .nb{position:absolute;top:-7px;right:-7px}
+.al{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.al .dot{width:10px;height:10px;border-radius:50%;margin-top:6px;flex:none;background:var(--mut)}
+.al.bad .dot{background:var(--bad)}.al.warn .dot{background:var(--ac)}.al.info .dot{background:var(--bl)}
+.al.read{opacity:.7}
+.alp{max-height:62vh;overflow:auto}
+/* top bar (desktop and tablet); phones use the dark bar at the top instead */
+.tt{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.9rem;position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0 8px;margin-bottom:6px}
+.tt .tools{display:flex;gap:6px;align-items:center}
+@media(max-width:800px){.tt{display:none}}
+@media(max-width:480px){.mb small{display:none}}

@@ -24,7 +24,7 @@ function authUI(pos) {
       (nomem ? '<a onclick="logout()">Sign out</a>' : '<a onclick="AS=\'signin\';render()">I already have an account</a>'));
   }
   return wrap(hd(pos ? 'Cashier sign-in (POS)' : 'Sign in') +
-    `<label>Email<input id="ae" type="email" autocomplete="username"></label><label>Password<input id="ap" type="password" autocomplete="current-password" onkeydown="event.key=='Enter'&&doLogin()"></label>${langSel()}<div>${themeBtn()}</div>${E}<button class="btn" onclick="doLogin()">Sign in</button>` +
+    `<label>Email<input id="ae" type="email" autocomplete="username"></label><label>Password<input id="ap" type="password" autocomplete="current-password" onkeydown="event.key=='Enter'&&doLogin()"></label>${langSel()}<div>${themeBtn()}${installBtn()}</div>${E}<button class="btn" onclick="doLogin()">Sign in</button>` +
     `<a onclick="AS='signup';render()">Create a new business account</a><a onclick="forgot()">Forgot password?</a>${other}`);
 }
 

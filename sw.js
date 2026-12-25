@@ -1,10 +1,10 @@
 /* BizDesk service worker: lets the app open and work without internet.
    Change VERSION whenever you deploy a new version so devices pick it up. */
-const VERSION = 'bizdesk-v4';
-const FILES = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'css/app.css',
-  'js/sync.js', 'js/auth.js', 'js/app.js',
+const VERSION = 'bizdesk-v5';
+const FILES = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'css/app.css', 'css/notify.css',
+  'js/sync.js', 'js/auth.js', 'js/pwa.js', 'js/notify.js', 'js/app.js',
   'vendor/supabase.js', 'vendor/xlsx.full.min.js', 'vendor/jspdf.umd.min.js', 'vendor/jspdf.plugin.autotable.min.js',
-  'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
+  'icons/icon.svg', 'icons/icon-192.png','icons/icon-512.png', 'icons/icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
